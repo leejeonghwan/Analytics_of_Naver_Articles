@@ -1,0 +1,55 @@
+# 리포트 자동 다운로드 설정 파일
+# 대상 사이트와 리포트 탐색 규칙을 정의합니다.
+
+# 다운로드 저장 경로
+download_dir: "./downloads"
+
+# 요약 결과 저장 경로
+summary_dir: "./summaries"
+
+# 요약 시 최대 문장 수
+summary_max_sentences: 10
+
+# 대상 사이트 목록
+sites:
+  # 예시 1: 한국은행 보도자료
+  - name: "한국은행 보도자료"
+    url: "https://www.bok.or.kr/portal/bbs/B0000245/list.do?menuNo=200761"
+    # CSS 선택자로 리포트 링크를 찾음
+    link_selector: "td.title a"
+    # 링크가 상대경로일 경우 base_url을 붙임
+    base_url: "https://www.bok.or.kr"
+    # 첨부파일 다운로드 여부
+    download_attachments: true
+    # 첨부파일 링크 선택자 (상세 페이지 내부)
+    attachment_selector: "a.file_download"
+    # 가져올 리포트 최대 개수
+    max_reports: 5
+    # 허용 파일 확장자
+    allowed_extensions:
+      - ".pdf"
+      - ".hwp"
+      - ".xlsx"
+
+  # 예시 2: 네이버 뉴스 특정 섹션
+  - name: "네이버 경제 뉴스"
+    url: "https://news.naver.com/section/101"
+    link_selector: "a.sa_text_title"
+    base_url: "https://news.naver.com"
+    download_attachments: false
+    # 기사 본문 선택자 (본문 텍스트 추출용)
+    content_selector: "article#dic_area"
+    max_reports: 5
+    allowed_extensions: []
+
+  # 예시 3: 통계청 보도자료
+  - name: "통계청 보도자료"
+    url: "https://kostat.go.kr/board.es?mid=a10301010000&bid=210"
+    link_selector: "td.subject a"
+    base_url: "https://kostat.go.kr"
+    download_attachments: true
+    attachment_selector: "a.file_link"
+    max_reports: 5
+    allowed_extensions:
+      - ".pdf"
+      - ".hwp"
